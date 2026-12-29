@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 <label>Telefone ou WhatsApp<input type="tel" required autocomplete="tel"></label>
 <label>Criação<select><option>Bovinos</option><option>Suínos</option><option>Aves</option><option>Peixes</option></select></label>
 <label>Mensagem<textarea rows="4"></textarea></label>
-<button class="btn">Enviar mensagem</button><p id="ok" role="status"></p>
+<button class="btn">Enviar mensagem</button><input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p id="ok" role="status"></p>
 </form></section></div>
 </main>
 <footer><div class="w">Campo Forte Nutrição Animal. Modelo demonstrativo: nome, dados e números são fictícios.</div></footer>
@@ -186,12 +186,12 @@ document.querySelectorAll(".ctrl button").forEach(b=>b.onclick=()=>track.scrollT
 track.onscroll=()=>cont.textContent=(atual()+1)+" de 4";
 // ENVIO DE E-MAIL: troque o endereço abaixo.
 const EMAIL="contato@suaempresa.com.br";
-// Para envio direto (site hospedado), cole aqui o endereço do serviço de formulários, ex.: Formspree.
-const ENDPOINT="";
+// Envio direto pela função em api/contato.js.
+const ENDPOINT="/api/contato";
 f.onsubmit=async e=>{e.preventDefault();
 const [nome,tel,criacao,msg]=[...f.elements].map(x=>x.value);
 if(ENDPOINT){const b=f.querySelector("button");b.disabled=true;ok.textContent="Enviando…";
-try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({nome,telefone:tel,criacao,mensagem:msg})});if(!r.ok)throw 0;f.reset();ok.textContent="Mensagem enviada. Em breve entraremos em contato."}
+try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({nome,telefone:tel,criacao,mensagem:msg,site:f.elements.site.value})});if(!r.ok)throw 0;f.reset();ok.textContent="Mensagem enviada. Em breve entraremos em contato."}
 catch{ok.textContent="Não foi possível enviar. Tente novamente ou escreva para "+EMAIL+"."}
 b.disabled=false;return}
 const url=`mailto:${EMAIL}?subject=${encodeURIComponent("Contato pelo site: "+criacao)}&body=${encodeURIComponent(`Nome: ${nome}\nTelefone: ${tel}\nCriação: ${criacao}\n\n${msg}`)}`;
