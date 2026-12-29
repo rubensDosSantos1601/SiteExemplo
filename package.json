@@ -1,6 +1,0 @@
-{
-  "name": "campo-forte-site",
-  "private": true,
-  "type": "module",
-  "engines": { "node": "26.x" }
-}

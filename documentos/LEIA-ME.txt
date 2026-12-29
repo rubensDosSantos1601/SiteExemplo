@@ -1,1 +1,0 @@
-Coloque aqui os PDFs e informe o caminho na lista DOCS do index.html (ex.: documentos/politica.pdf).
